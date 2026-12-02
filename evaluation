@@ -1,0 +1,87 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyPo9Cu5Fra2rYTkfWCzwi7y",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/janviverma1617/1024160108-CC-Assignment-Submissions/blob/main/evaluation\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "dK-M1-T0BWvX",
+        "outputId": "64745073-ab8e-4cd0-a802-56f43010760e"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Shape: (4, 3)\n",
+            "Dimensions: 2\n",
+            "Total marks per student: [253 275 203 237]\n",
+            "Average marks per subject: [78.75 79.5  83.75]\n",
+            "     Student  Total Marks\n",
+            "0  Student 1          253\n",
+            "1  Student 2          275\n",
+            "2  Student 3          203\n",
+            "3  Student 4          237\n",
+            "Topper: Student 2 with 275 marks\n",
+            "Marks > 80: [85 90 92 88 95 82]\n"
+          ]
+        }
+      ],
+      "source": [
+        "import numpy as np\n",
+        "import pandas as pd\n",
+        "\n",
+        "marks = np.array([[78, 85, 90],\n",
+        "                  [92, 88, 95],\n",
+        "                  [65, 70, 68],\n",
+        "                  [80, 75, 82]])\n",
+        "\n",
+        "print(\"Shape:\", marks.shape)\n",
+        "print(\"Dimensions:\", marks.ndim)\n",
+        "\n",
+        "total = np.sum(marks, axis=1)\n",
+        "print(\"Total marks per student:\", total)\n",
+        "\n",
+        "avg = np.mean(marks, axis=0)\n",
+        "print(\"Average marks per subject:\", avg)\n",
+        "\n",
+        "df = pd.DataFrame({\"Student\": [\"Student 1\", \"Student 2\", \"Student 3\", \"Student 4\"],\n",
+        "                   \"Total Marks\": total})\n",
+        "print(df)\n",
+        "\n",
+        "top = np.argmax(total)\n",
+        "print(\"Topper:\", df.loc[top, \"Student\"], \"with\", total[top], \"marks\")\n",
+        "\n",
+        "print(\"Marks > 80:\", marks[marks > 80])"
+      ]
+    }
+  ]
+}
